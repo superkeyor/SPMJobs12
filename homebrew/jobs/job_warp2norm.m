@@ -10,6 +10,10 @@
 %       seg8.mat, not sure what it is
 %       c1-c5 segmented
 %       wxxx.nii  warped files (during normalization step also down/up-resample functional and anat to 2*2*2 mm)
+%       
+%       sxxxx_coreg.pdf   <-- function coreg anat
+%       sxxxx_segs.pdf    <-- c1-c6 of anat
+%       sxxxx_warped.pdf  <-- warped anat plus the first volume of each run
 % if output nii files exist with same name, overwrite without any prompt
 %
 % inputDir ='.../xxx/'; trailing filesep does not matter
