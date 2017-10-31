@@ -29,4 +29,9 @@ function varargout = main(varargin)
     ez.print('Run the following command (either one) to config input/output directory for tutorial data if needed:');
     ez.print(['run ' cfg]);
     ez.print('edit ~/.cosmomvpa.cfg');
+
+    % in .cosmomvpa.cfg, just type
+    % tutorial_data_path=/Users/jerry/Dropbox/Work/Tools/FMRI_SPM/CoSMoMVPA/tutorial_data
+    % output_data_path=/Users/jerry/Downloads/CoSMoMVPA_Output
+
 end % end function
