@@ -2,7 +2,7 @@
 ez.clean();
 %----------------------------------
 projDir = ez.parentdir(ez.csd);
-steps = ez.lsd(projDir,'^\d\d'); % a cell of all folders like 01Original, 06Set
+steps = ez.lsd(projDir,'regex','^\d\d'); % a cell of all folders like 01Original, 06Set
 [dummy, currentStep] = ez.splitpath(ez.csd);
 currentStepNum = find(strcmp(steps,currentStep));
 if ~isempty(currentStepNum), prevStep = steps{currentStepNum-1}; else prevStep = currentStep; end

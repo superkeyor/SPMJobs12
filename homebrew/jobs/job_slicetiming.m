@@ -28,7 +28,7 @@ if ~exist('together','var'), together = 1; end
 
 startTime = ez.moment();
 
-runFiles = ez.ls(inputDir,'s\d\d\d\d_r\d\d\.nii$');
+runFiles = ez.ls(inputDir,'regex','s\d\d\d\d_r\d\d\.nii$');
 for n = 1:ez.len(runFiles)
     runFile = runFiles{n};
     [dummy, runFileName] = ez.splitpath(runFile);
@@ -50,7 +50,7 @@ for n = 1:ez.len(runFiles)
     save(['job_slicetiming' runFileName '.mat'], 'matlabbatch');
     if together
         spm_jobman('run',matlabbatch);
-        ez.mv(ez.joinpath(inputDir,[prefix runFileName '.nii']), outputDir);
+        ez.mv(ez.joinpath(inputDir,[prefix runFileName '.nii']), ez.joinpath(outputDir,[prefix runFileName '.nii']));
     end
     clear matlabbatch;
 

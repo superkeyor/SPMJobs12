@@ -28,7 +28,7 @@ if ~exist('together','var'), together = 1; end
 [FWHM] = parameters{:};
 
 startTime = ez.moment();
-runFiles = ez.ls(inputDir,'s\d\d\d\d_r\d\d\.nii$'); % runFiles across all subjects
+runFiles = ez.ls(inputDir,'regex','s\d\d\d\d_r\d\d\.nii$'); % runFiles across all subjects
 [dummy runFileNames] = cellfun(@(e) ez.splitpath(e),runFiles,'UniformOutput',false);
 runFileNames = cellfun(@(e) regexp(e,'_', 'split'),runFileNames,'UniformOutput',false);
 subjects = cellfun(@(e) e{end-1},runFileNames,'UniformOutput',false);  
@@ -60,8 +60,8 @@ for n = 1:ez.len(subjects)
         ez.export(ez.joinpath(outputDir,[subject '_r01_smoothed.pdf']),fig);
 
         % move smoothed files
-        files = ez.ls(inputDir,['^s.*' subject '_r\d\d\.nii$']);
-        cellfun(@(e) ez.mv(e,outputDir),files,'UniformOutput',false);
+        files = ez.ls(inputDir,'regex',['^s.*' subject '_r\d\d\.nii$']);
+        ez.mv(files, ez.joinpath(outputDir, regexprep(files,'^.*[/\\]','')));
     end
 
     clear matlabbatch;

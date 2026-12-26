@@ -4,7 +4,7 @@ function varargout = main(varargin)
     % ez.clean();
     if isempty(which('bspmview'))
         extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-        thePath = ez.lsd(extsPath,'bspmview');
+        thePath = ez.lsd(extsPath,'regex','bspmview');
         thePath = ez.joinpath(extsPath,thePath{1});
         addpath(thePath,'-end');
     end

@@ -3,7 +3,7 @@ function varargout = main(varargin)
     if (isempty(which('marsbar'))||isempty(which('spm_get')))
         ez.print('addpath marsbar...')
         extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-        thePath = ez.lsd(extsPath,'^marsbar');
+        thePath = ez.lsd(extsPath,'regex','^marsbar');
         thePath = ez.joinpath(extsPath,thePath{1});
         addpath(thePath,'-end');
         % additional path that would be added by marsbar

@@ -8,7 +8,7 @@ function result = main(roiNiiPath,SPMMatPath,xlsxPath)
 %           Not likely to be standardized beta regression coeffecient
 %       Also see Review-->Design-->Explore-->Files and factors to find out which beta is which
 % Input:
-%       roiNiiPath: cell str of roi Nii paths. default: ez.ls(pwd,'^ROI.*nii$'). could be saved from SPM or xjview. recommended roi name format: ROI_Label_x_y_z.nii 
+%       roiNiiPath: cell str of roi Nii paths. default: ez.ls(pwd,'regex','^ROI.*nii$'). could be saved from SPM or xjview. recommended roi name format: ROI_Label_x_y_z.nii 
 %       SPMMatPath: path to (2nd level) SPM.mat default: 'SPM.mat'
 %       xlsxPath: xlsx file name default: 'betas_extracted_afni.xlsx'
 % Output:
@@ -18,7 +18,7 @@ function result = main(roiNiiPath,SPMMatPath,xlsxPath)
 if nargin<1
     xlsxPath='betas_extracted_afni.xlsx';
     SPMMatPath='SPM.mat';
-    roiNiiPath=ez.ls(pwd,'^ROI.*nii$');
+    roiNiiPath=ez.ls(pwd,'regex','^ROI.*nii$');
 elseif nargin<2
     xlsxPath='betas_extracted_afni.xlsx';
     SPMMatPath='SPM.mat';

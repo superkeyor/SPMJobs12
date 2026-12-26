@@ -40,12 +40,12 @@ if ~exist('together','var'), together = 1; end
 
 startTime = ez.moment();
 % 1) copy anat files to the inputDir
-anatFiles = ez.ls(inputDir3,'s\d\d\d\d_anat\.nii$');
+anatFiles = ez.ls(inputDir3,'regex','s\d\d\d\d_anat\.nii$');
 cellfun(@(e) ez.cp(e,outputDir),anatFiles,'UniformOutput',false);
 
 % 2) process each subject one by one
-% runFiles = ez.ls(inputDir,'^(?!mean).*s\d\d\d\d_r\d\d.nii$');  % not starting with 'mean'  % runFiles across all subjects
-runFiles = ez.ls(inputDir,'s\d\d\d\d_r\d\d.nii$');  % runFiles across all subjects
+% runFiles = ez.ls(inputDir,'regex','^(?!mean).*s\d\d\d\d_r\d\d.nii$');  % not starting with 'mean'  % runFiles across all subjects
+runFiles = ez.ls(inputDir,'regex','s\d\d\d\d_r\d\d.nii$');  % runFiles across all subjects
 [dummy runFileNames] = cellfun(@(e) ez.splitpath(e),runFiles,'UniformOutput',false);
 runFileNames = cellfun(@(e) regexp(e,'_', 'split'),runFileNames,'UniformOutput',false);
 subjects = cellfun(@(e) e{end-1},runFileNames,'UniformOutput',false);  
@@ -91,23 +91,24 @@ for n = 1:ez.len(subjects)
         % move stuff to hallway
         hallway = ez.joinpath(outputDir,'hallway'); ez.mkdir(hallway);
         % inverse/forward matrices
-        ez.mv(ez.joinpath(outputDir,'*seg*.mat'),hallway);
+        files = ez.ls('*seg*.mat',outputDir);
+        ez.mv(files, ez.joinpath(hallway, regexprep(files,'^.*[/\\]','')));
         % segments
-        segs = ez.ls(outputDir,'^c\d.*nii$');
+        segs = ez.ls(outputDir,'regex','^c\d.*nii$');
         check_reg(segs);
         fig = spm_figure('FindWin','Graphics');
         ez.export(ez.joinpath(outputDir,[subject '_segs.pdf']),fig);
-        cellfun(@(e) ez.mv(e,hallway),segs,'UniformOutput',false);
+        ez.mv(segs, ez.joinpath(hallway, regexprep(segs,'^.*[/\\]','')));
         % bias corrected file
-        files = ez.ls(outputDir,'^m.*anat\.nii$');
-        cellfun(@(e) ez.mv(e,hallway),files,'UniformOutput',false);
+        files = ez.ls(outputDir,'regex','^m.*anat\.nii$');
+        ez.mv(files, ez.joinpath(hallway, regexprep(files,'^.*[/\\]','')));
         % process graph
-        psFile = ez.ls(outputDir,'\.ps$'){1};
+        psFile = ez.ls(outputDir,'regex','\.ps$'){1};
         ez.ps2pdf(psFile,ez.joinpath(outputDir,[subject '_coreg.pdf']));  
         ez.rm(psFile);
         % move warped files
-        files = ez.ls(inputDir,['^w.*' subject '_r\d\d\.nii$']);
-        cellfun(@(e) ez.mv(e,outputDir),files,'UniformOutput',false);
+        files = ez.ls(inputDir,'regex',['^w.*' subject '_r\d\d\.nii$']);
+        ez.mv(files, ez.joinpath(outputDir, regexprep(files,'^.*[/\\]','')));
         % check warped
         files = cellstr(spm_select('ExtList',outputDir,['^w.*' subject '.*\.nii'],[1]));
         files = cellfun(@(e) ez.joinpath(outputDir,e),files,'UniformOutput',false);
@@ -115,8 +116,8 @@ for n = 1:ez.len(subjects)
         fig = spm_figure('FindWin','Graphics');
         ez.export(ez.joinpath(outputDir,[subject '_warped.pdf']),fig);
         % finally anat with header changed
-        files = ez.ls(outputDir,['^_' subject '_anat\.nii$']);
-        cellfun(@(e) ez.mv(e,hallway),files,'UniformOutput',false);
+        files = ez.ls(outputDir,'regex',['^_' subject '_anat\.nii$']);
+        ez.mv(files, ez.joinpath(hallway, regexprep(files,'^.*[/\\]','')));
     end
 
     clear matlabbatch;

@@ -4,7 +4,7 @@ function varargout = main(varargin)
     if isempty(which('adjacency_plot_und'))  % a func randomly selected from BCT
         ez.print('addpath brain connectivity toolbox...')
         extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-        thePath = ez.lsd(extsPath,'^BCT');
+        thePath = ez.lsd(extsPath,'regex','^BCT');
         thePath = ez.joinpath(extsPath,thePath{1});
         addpath(thePath,'-end');
     end
@@ -12,7 +12,7 @@ function varargout = main(varargin)
     if isempty(which('marsbar'))
         ez.print('addpath marsbar...')
         extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-        thePath = ez.lsd(extsPath,'^marsbar');
+        thePath = ez.lsd(extsPath,'regex','^marsbar');
         thePath = ez.joinpath(extsPath,thePath{1});
         addpath(thePath,'-end');
     end
@@ -20,14 +20,14 @@ function varargout = main(varargin)
     if isempty(which('BrainNet'))
         ez.print('addpath BrainNet...')
         extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-        thePath = ez.lsd(extsPath,'^BrainNet');
+        thePath = ez.lsd(extsPath,'regex','^BrainNet');
         thePath = ez.joinpath(extsPath,thePath{1});
         addpath(thePath,'-end');
     end
 
     if isempty(which('BASCO'))
         extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-        thePath = ez.lsd(extsPath,'^BASCO');
+        thePath = ez.lsd(extsPath,'regex','^BASCO');
         thePath = ez.joinpath(extsPath,thePath{1});
         addpath(thePath,'-end');
     end

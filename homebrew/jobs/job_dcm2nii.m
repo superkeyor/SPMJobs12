@@ -93,13 +93,13 @@ for n = 1:ez.len(inputDirs)
 
     % 2) rename each nii folder
     if autodetect
-        subDirs = ez.lsd(outputDir,['^' subID '_']);
+        subDirs = ez.lsd(outputDir,'regex',['^' subID '_']);
         % track how many functiona runs
         funcRun = 1;
         for i = 1:ez.len(subDirs)
             subDir = ez.joinpath(outputDir, subDirs{i});
-            % volumes = ez.len(ez.ls(subDir,'\.nii$')); % assume 1 nii = 1 volume
-            P = ez.ls(subDir, '\.nii$'); P = char(P); V = spm_vol(P);
+            % volumes = ez.len(ez.ls(subDir,'regex','\.nii$')); % assume 1 nii = 1 volume
+            P = ez.ls(subDir,'regex','\.nii$'); P = char(P); V = spm_vol(P);
             % V is a structure array, each row has info for one nii file
             volumes = size(V,1);
             if volumes >= func_volumes_threshold % functional
@@ -144,7 +144,7 @@ end % of main function
 
 function dcm_converted = recursive_convert(inputDir, subID, outputDir)
     dcm_converted = 0;
-    dcm_files = ez.ls(inputDir,'\.dcm$');
+    dcm_files = ez.ls(inputDir,'regex','\.dcm$');
     if ~isempty(dcm_files)
         % the name of the immediate folder that has dcm files
         [dummy runNr] = ez.splitpath(inputDir);

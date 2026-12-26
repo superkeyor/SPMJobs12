@@ -38,7 +38,7 @@ fprintf(['Enhanced spm functions which can handel multiple subjects processing.\
         'The customized mod_.mat will override the general one.\n\n'...
         'File name convention in general: job_func.m\n\n'...
         'Here are all functions and their inputs.\n\n']);
-scripts = ez.ls(ez.csd(),'\.m$');
+scripts = ez.ls(ez.csd(),'regex','\.m$');
 for n = 1:ez.len(scripts)
     script = scripts{n};
     [filePath,fileName,fileExt] = ez.splitpath(script);

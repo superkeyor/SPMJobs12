@@ -101,7 +101,7 @@ if ~exist('together','var'), together = 1; end
 [tr, nslices, refslice] = parameters{:};
 
 startTime = ez.moment();
-onsetFiles = ez.ls(outputDir,'s\d\d\d\d_r\d\d_multiconds\.mat$'); % onsetFiles across all subjects
+onsetFiles = ez.ls(outputDir,'regex','s\d\d\d\d_r\d\d_multiconds\.mat$'); % onsetFiles across all subjects
 [dummy onsetFileNames] = cellfun(@(e) ez.splitpath(e),onsetFiles,'UniformOutput',false);
 onsetFileNames = cellfun(@(e) regexp(e,'_', 'split'),onsetFileNames,'UniformOutput',false);
 subjects = cellfun(@(e) e{end-2},onsetFileNames,'UniformOutput',false);  
@@ -121,13 +121,13 @@ for n = 1:ez.len(subjects)
     matlabbatch{1}.spm.stats.fmri_spec.timing.fmri_t = nslices;
     matlabbatch{1}.spm.stats.fmri_spec.timing.fmri_t0 = refslice;
     % fill out sessions/scans/runs for one subject
-    onsetFiles = ez.ls(outputDir,[subject '_r\d\d_multiconds\.mat$']); % onsetFiles for one subject
+    onsetFiles = ez.ls(outputDir,'regex',[subject '_r\d\d_multiconds\.mat$']); % onsetFiles for one subject
     % runFiles matching onsetFiles for one subject
     [dummy onsetFileNames] = cellfun(@(e) ez.splitpath(e),onsetFiles,'UniformOutput',false);
     onsetFileNames = cellfun(@(e) regexp(e,'_', 'split'),onsetFileNames,'UniformOutput',false);
     runs = cellfun(@(e) e{end-1},onsetFileNames,'UniformOutput',false);
     runsString = sprintf('%s|', runs{:}); runsString = ['(', runsString(1:end-1) ')'];  % construct a regular expression |
-    runFiles = ez.ls(inputDir, [subject, '_', runsString, '.nii$']); 
+    runFiles = ez.ls(inputDir,'regex',[subject, '_', runsString, '.nii$']); 
     sess = matlabbatch{1}.spm.stats.fmri_spec.sess; % sess structure
     matlabbatch{1}.spm.stats.fmri_spec.sess = repmat([sess], 1, ez.len(runFiles)); % create certain number of sessions
     % now onsetFiles, runFiles, runs have same matched length
@@ -141,8 +141,8 @@ for n = 1:ez.len(subjects)
         matlabbatch{1}.spm.stats.fmri_spec.sess(1,session).scans = runVolumes;
         % match s0215_r02_multicond.mat
         runNr = sprintf('%02d', ez.num(runs{session}));
-        matlabbatch{1}.spm.stats.fmri_spec.sess(1,session).multi = ez.ls(outputDir,[subject '_r' runNr '_multiconds.mat$']);
-        matlabbatch{1}.spm.stats.fmri_spec.sess(1,session).multi_reg = ez.ls(inputDir2, [subject '_r' runNr '\.txt$']);
+        matlabbatch{1}.spm.stats.fmri_spec.sess(1,session).multi = ez.ls(outputDir,'regex',[subject '_r' runNr '_multiconds.mat$']);
+        matlabbatch{1}.spm.stats.fmri_spec.sess(1,session).multi_reg = ez.ls(inputDir2,'regex',[subject '_r' runNr '\.txt$']);
     end
     cd(outputDir);
     save(['job_first_' subject '.mat'], 'matlabbatch');

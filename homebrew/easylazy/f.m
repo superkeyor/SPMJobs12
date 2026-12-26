@@ -18,7 +18,7 @@ function main(v)
     % these following toolboxes are harmless to the path, add them when calling/adding spm path
     if isempty(which('mricronhelp'))
         extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-        thePath = ez.lsd(extsPath,'^mricron');
+        thePath = ez.lsd(extsPath,'regex','^mricron');
         thePath = ez.joinpath(extsPath,thePath{1});
         addpath(thePath);
         clear extsPath thePath;
@@ -26,7 +26,7 @@ function main(v)
 
     if isempty(which('mricroglhelp'))
         extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-        thePath = ez.lsd(extsPath,'^MRIcroGL');
+        thePath = ez.lsd(extsPath,'regex','^MRIcroGL');
         thePath = ez.joinpath(extsPath,thePath{1});
         addpath(thePath);
         clear extsPath thePath;
@@ -34,7 +34,7 @@ function main(v)
 
     if isempty(which('xjview'))
         extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-        thePath = ez.lsd(extsPath,'^xjview');
+        thePath = ez.lsd(extsPath,'regex','^xjview');
         thePath = ez.joinpath(extsPath,thePath{1});
         addpath(thePath);
         clear extsPath thePath;
@@ -53,7 +53,7 @@ function main(v)
                  vNumber = ez.num(vName{1}{1});
                  if (vNumber > vLargest), vLargest = vNumber; end
             end
-            vFolderName = ez.lsd(spmsPath, ['spm' ez.str(vLargest)]);
+            vFolderName = ez.lsd(spmsPath,'regex',['spm' ez.str(vLargest)]);
             vPath = ez.joinpath(spmsPath, vFolderName{1});
             addpath(vPath);
             spm('fmri');
@@ -72,7 +72,7 @@ function main(v)
     else
         spmsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'spms');
         v = strrep(ez.str(v),'.', '_');
-        vFolderNames = ez.lsd(spmsPath, sprintf('spm%s',ez.str(v)));
+        vFolderNames = ez.lsd(spmsPath,'regex',sprintf('spm%s',ez.str(v)));
         if isempty(vFolderNames), error(['Specified spm version not found. Install it to ', spmsPath]); end
         vFolderName = vFolderNames{end};
         vPath = ez.joinpath(spmsPath, vFolderName);

@@ -2,7 +2,7 @@ function varargout = main(varargin)
     % add extensions to path
     if isempty(which('xjview'))
         extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-        thePath = ez.lsd(extsPath,'^xjview');
+        thePath = ez.lsd(extsPath,'regex','^xjview');
         thePath = ez.joinpath(extsPath,thePath{1});
         addpath(thePath,'-end');
     end

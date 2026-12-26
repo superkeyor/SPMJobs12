@@ -64,7 +64,7 @@ if ~exist('preclean','var'), preclean = 1; end
 if ~exist('together','var'), together = 1; end
 
 startTime = ez.moment();
-contrastFiles = ez.ls(inputDir,'s\d\d\d\d_contrastsT\.mat$'); % contrastFiles across all subjects
+contrastFiles = ez.ls(inputDir,'regex','s\d\d\d\d_contrastsT\.mat$'); % contrastFiles across all subjects
 [dummy contrastFileNames] = cellfun(@(e) ez.splitpath(e),contrastFiles,'UniformOutput',false);
 contrastFileNames = cellfun(@(e) regexp(e,'_', 'split'),contrastFileNames,'UniformOutput',false);
 subjects = cellfun(@(e) e{end-1},contrastFileNames,'UniformOutput',false);  

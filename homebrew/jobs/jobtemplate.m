@@ -27,7 +27,7 @@ if ~exist('together','var'), together = 1; end
 [nslices, tr, sliceorder, refslice] = parameters{:};
 
 startTime = ez.moment();
-runFiles = ez.ls(inputDir,'s\d\d\d\d_r\d\d\.nii$'); % runFiles across all subjects
+runFiles = ez.ls(inputDir,'regex','s\d\d\d\d_r\d\d\.nii$'); % runFiles across all subjects
 [dummy runFileNames] = cellfun(@(e) ez.splitpath(e),runFiles,'UniformOutput',false);
 runFileNames = cellfun(@(e) regexp(e,'_', 'split'),runFileNames,'UniformOutput',false);
 subjects = cellfun(@(e) e{end-1},runFileNames,'UniformOutput',false);  
@@ -37,7 +37,7 @@ for n = 1:ez.len(subjects)
     subject = subjects{n};
     ez.print(['Processing ' subject ' ...']);
 
-    runFiles = ez.ls(inputDir, [subject '_r\d\d\.nii$']);  % runFiles for one subject
+    runFiles = ez.ls(inputDir,'regex',[subject '_r\d\d\.nii$']);  % runFiles for one subject
     refRun = floor((ez.len(runFiles)/2)+1); % e.g., floor((3/2+1)) = 2, floor((4/2+1)) = 3
     % reorder runFiles for input to motion correction module
     ind = [refRun,1:refRun-1,refRun+1:ez.len(runFiles)];
@@ -63,13 +63,14 @@ for n = 1:ez.len(subjects)
         % jobman generates a mat file, not informative
         cellfun(@(e) ez.rm(ez.joinpath(inputDir,[e '.mat'])),runFileNames,'UniformOutput',false); 
         % move motion corrected files
-        cellfun(@(e) ez.mv(ez.joinpath(inputDir,[prefix e '.nii']), outputDir),runFileNames,'UniformOutput',false);
+        cellfun(@(e) ez.mv(ez.joinpath(inputDir,[prefix e '.nii']), ez.joinpath(outputDir,[prefix e '.nii'])),runFileNames,'UniformOutput',false);
         % move mean file
-        ez.mv(ez.joinpath(inputDir,'mean*'), outputDir);
+        files = ez.ls('mean*',inputDir);
+        ez.mv(files, ez.joinpath(outputDir, regexprep(files,'^.*[/\\]','')));
         % move motion parameter files
         cellfun(@(e) ez.mv(ez.joinpath(inputDir,['rp_' e '.txt']), ez.joinpath(outputDir,['m' e '.txt'])),runFileNames,'UniformOutput',false);
         % process graph
-        psFile = ez.ls(outputDir,'\.ps$'){1};
+        psFile = ez.ls(outputDir,'regex','\.ps$'){1};
         ez.ps2pdf(psFile,ez.joinpath(outputDir,[subject '_.pdf']));  
         ez.rm(psFile);
     end

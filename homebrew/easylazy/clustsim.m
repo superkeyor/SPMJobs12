@@ -64,11 +64,11 @@ function varargout=main(seclvlPath,mode)
                 ez.execute(cmd);
             else
                 % single subject approach: SPM > Stats > Model Estimation > Write residuals > Yes
-                resniis = ez.ls('../', 'Res_\d{4}.nii');
+                resniis = ez.ls('../','regex','Res_\d{4}.nii');
                 as=[];bs=[];cs=[];FWHMxs=[];
                 for j = 1:numel(resniis)
                     resnii = resniis{j};
-                    cmd = sprintf('3dFWHMx -mask ../mask.nii -input %s -acf NULL', resnii);
+                    cmd = sprintf('3dFWHMx -mask ../mask.nii -input "%s" -acf NULL', resnii);
                     [status,result] = ez.execute(cmd,0);
                     result = strsplit(result,'\n');
                     result = result{end-1};

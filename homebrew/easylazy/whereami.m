@@ -42,7 +42,7 @@ function main(varargin)
             % [oneline, cellarray]=cuixuFindStructure([20 6 10])
             if isempty(which('cuixuFindStructure'))
                 extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-                thePath = ez.lsd(extsPath,'^xjview');
+                thePath = ez.lsd(extsPath,'regex','^xjview');
                 thePath = ez.joinpath(extsPath,thePath{1});
                 addpath(thePath,'-end');
             end
@@ -57,7 +57,7 @@ function main(varargin)
             % part 2: talairach demo
             if isempty(which('icbm_spm2tal'))
                 extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-                thePath = ez.lsd(extsPath,'^Talairach');
+                thePath = ez.lsd(extsPath,'regex','^Talairach');
                 thePath = ez.joinpath(extsPath,thePath{1});
                 addpath(thePath,'-end');
             else
@@ -134,7 +134,7 @@ function main(varargin)
     % [oneline, cellarray]=cuixuFindStructure([20 6 10])
     if isempty(which('cuixuFindStructure'))
         extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-        thePath = ez.lsd(extsPath,'^xjview');
+        thePath = ez.lsd(extsPath,'regex','^xjview');
         thePath = ez.joinpath(extsPath,thePath{1});
         addpath(thePath,'-end');
     end

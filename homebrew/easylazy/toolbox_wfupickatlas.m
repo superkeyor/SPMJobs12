@@ -2,7 +2,7 @@ function varargout = main(varargin)
     % add extensions to path
     if isempty(which('wfu_pickatlas'))
         extsPath = ez.joinpath(ez.parentdir(ez.parentdir(ez.csd())), 'extensions');
-        thePath = ez.lsd(extsPath,'WFU_PickAtlas');
+        thePath = ez.lsd(extsPath,'regex','WFU_PickAtlas');
         addpath(ez.joinpath(extsPath,thePath{1},'wfu_pickatlas'));
         addpath(ez.joinpath(extsPath,thePath{1},'wfu_results'));
         addpath(ez.joinpath(extsPath,thePath{1},'wfu_tbx_common'));

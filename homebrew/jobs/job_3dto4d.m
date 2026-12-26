@@ -43,7 +43,7 @@ spm('fmri');
 if ~exist('together','var'), together = 1; end
 
 startTime = ez.moment();
-subDirs = ez.lsd(inputDir,'anat|dti|r\d\d'); % skip loc
+subDirs = ez.lsd(inputDir,'regex','anat|dti|r\d\d'); % skip loc
 for n = 1:ez.len(subDirs)
     subDir = subDirs{n};
     ez.print(['Processing ' subDir ' ...']);
@@ -52,7 +52,7 @@ for n = 1:ez.len(subDirs)
     subDir = ez.joinpath(inputDir,subDir);
     
     load('mod_3dto4d.mat');
-    matlabbatch{1}.spm.util.cat.vols = ez.ls(subDir,'\.nii$');
+    matlabbatch{1}.spm.util.cat.vols = ez.ls(subDir,'regex','\.nii$');
     matlabbatch{1}.spm.util.cat.name = [outputFile '.nii'];
     cd(outputDir);
     [dummy subDir] = ez.splitpath(subDir);
@@ -68,7 +68,7 @@ end
 
 if together
     % % print out a report of volume numbers for each 4d file
-    % outputFiles = ez.ls(outputDir,'\.nii$');
+    % outputFiles = ez.ls(outputDir,'regex','\.nii$');
     % for n = 1:ez.len(outputFiles)
     %     outputFile = char(outputFiles{n});
     %     V = spm_vol(outputFile);

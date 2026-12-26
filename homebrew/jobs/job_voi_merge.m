@@ -18,7 +18,7 @@ for n = 1:ez.len(conditions)
     condition = conditions{n};
     conditionPath = ez.joinpath(conditionsPath,condition);
     cd(conditionPath);
-    mats = ez.ls(conditionPath,'voi_.*_[LR].mat',0);
+    mats = ez.ls(conditionPath,'regex','voi_.*_[LR].mat','full',false);
 
     for m = 1:ez.len(mats)
         mat = mats{m};

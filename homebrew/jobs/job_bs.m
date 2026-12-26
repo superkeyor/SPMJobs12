@@ -62,7 +62,7 @@ spm('fmri');
 
 startTime = ez.moment();
 % spm folder names for all subjects, like {'s0215_SPM'; 's0216_SPM'}
-spmFolders = ez.lsd(inputDir,'s\d\d\d\d_SPM$', false); % false: not fullpath
+spmFolders = ez.lsd(inputDir,'regex','s\d\d\d\d_SPM$');
 spmFolders = cellfun(@(e) regexp(e,'_', 'split'),spmFolders,'UniformOutput',false);
 subjects = cellfun(@(e) e{end-1},spmFolders,'UniformOutput',false);  
 subjects = ez.unique(subjects); % returns {'s0215';'s0216'}
@@ -88,7 +88,7 @@ for n = 1:ez.len(subjects)
     ez.cd(ez.joinpath(inputDir,subjectDir));
     for iii = 1:ez.len(MapNames)
         mapName = MapNames{iii};
-        imgs = ez.ls('.', [mapName '_(p|r|z)\.img$']);
+        imgs = ez.ls('.','regex',[mapName '_(p|r|z)\.img$']);
         for jjj = 1:ez.len(imgs)
             img = imgs{jjj};
             V = spm_vol(img);
@@ -98,10 +98,10 @@ for n = 1:ez.len(subjects)
             spm_write_vol(V,ima);
         end
         % delete hrd/img
-        files = ez.ls('.',[mapName '_(p|r|z)\.(img|hdr)$']);
+        files = ez.ls('.','regex',[mapName '_(p|r|z)\.(img|hdr)$']);
         ez.rm(files);
         % plot files
-        files = ez.ls('.',[mapName '_(p|r|z)\.nii$']);
+        files = ez.ls('.','regex',[mapName '_(p|r|z)\.nii$']);
         check_reg(files);
         fig = spm_figure('FindWin','Graphics');
         % ready dir
@@ -109,7 +109,7 @@ for n = 1:ez.len(subjects)
         ez.mkdir(outputSubDir);
         % save pdf and move files
         ez.export(ez.joinpath(outputSubDir,[subject '_' mapName '_bs.pdf']),fig);
-        ez.mv(files, outputSubDir);
+        ez.mv(files, ez.joinpath(outputSubDir, regexprep(files,'^.*[/\\]','')));
     end
 
     ez.pprint('****************************************'); % pretty colorful print

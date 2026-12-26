@@ -6,7 +6,7 @@ function [output1,output2] = main(inputDir,email)
 % email is optional, if not provided, no email sent
 % (re)start spm
 spm('fmri')
-files = ez.ls(inputDir, '\.nii$'); % nx1 cell array
+files = ez.ls(inputDir,'regex','\.nii$'); % nx1 cell array
 outputDir = inputDir;
 outputCSV = ['Report_' ez.moment() '.csv'];
 outputCSV = ez.joinpath(outputDir,outputCSV);
