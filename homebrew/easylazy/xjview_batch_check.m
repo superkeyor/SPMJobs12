@@ -34,7 +34,7 @@ function varargout = main(maps,pValue,clusterSizeThreshold)
             if strcmp(w.Visible,'on'), ez.wintop(w); end
         end
         
-        [pth,name, ext]=ez.splitpath(ez.abspath(map));
+        [pth,name, ext]=ez.splitpath(ez.fullpath(map));
         [dummy,folder]=ez.splitpath(pth);
         ez.pprint(folder,'Magenta');
         ez.pprint([name ext],'Cyan');

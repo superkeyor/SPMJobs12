@@ -169,18 +169,18 @@ if numel(varargin)>1
     intensityThreshold = 0;
     clusterSizeThreshold = varargin{3};
     varargin = varargin(1:end-2);
-    clustsim(ez.splitpath(ez.abspath(varargin{1})), 1);
+    clustsim(ez.splitpath(ez.fullpath(varargin{1})), 1);
 elseif numel(varargin)>0
     pValue = 0.001;
     intensityThreshold = 0;
-    if ez.exists(ez.jp(ez.splitpath(ez.abspath(varargin{1})), 'clustsim', '3dClustSim.NN2_2sided.1D'))
-        lines = ez.readlines(ez.jp(ez.splitpath(ez.abspath(varargin{1})), 'clustsim', '3dClustSim.NN2_2sided.1D'));
+    if ez.exists(ez.jp(ez.splitpath(ez.fullpath(varargin{1})), 'clustsim', '3dClustSim.NN2_2sided.1D'))
+        lines = ez.readlines(ez.jp(ez.splitpath(ez.fullpath(varargin{1})), 'clustsim', '3dClustSim.NN2_2sided.1D'));
         line = lines{end-3}; line = ez.trim(line); line = strsplit(line,' ');
         clusterSizeThreshold = str2num(line{3});
     else
         clusterSizeThreshold = 5;
     end
-    clustsim(ez.splitpath(ez.abspath(varargin{1})), 1);
+    clustsim(ez.splitpath(ez.fullpath(varargin{1})), 1);
 else
     pValue = 0.001;
     intensityThreshold = 0;

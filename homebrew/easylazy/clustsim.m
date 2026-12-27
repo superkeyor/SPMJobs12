@@ -40,7 +40,7 @@ function varargout=main(seclvlPath,mode)
         if mode~=1, ez.print(sprintf('\nProcessing %d of %d ...', i, numel(seclvlPath))); end
         residual = ez.jp(seclvlPath{i},'ResMS.nii');
         if ~ez.exists(residual), continue; end
-        ez.cd(ez.splitpath(ez.abspath(residual))); 
+        ez.cd(ez.splitpath(ez.fullpath(residual))); 
         if mode==2, ez.rm('clustsim'); end
         if mode~=1, ez.mkdir('clustsim',0); end
         if exist('clustsim','dir'), ez.cd('clustsim'); end
@@ -51,17 +51,17 @@ function varargout=main(seclvlPath,mode)
             if ~ez.exists('../Res_0001.nii')
                 % square root approach. the values might be larger 
                 cmd = '3dcalc -a ../ResMS.nii -expr ''sqrt(a)'' -prefix sqrt_ResMS.nii';
-                ez.execute(cmd,0);
+                ez.run(cmd,0);
                 % or 3dFWHMx -mask ../mask.nii -input sqrt_ResMS.nii -overwrite
-                % but it will affect the parsing of ez.execute() echo result 
+                % but it will affect the parsing of ez.run() echo result 
                 cmd = '3dFWHMx -mask ../mask.nii -input sqrt_ResMS.nii -acf NULL';
-                [status,result] = ez.execute(cmd,0);
+                [status,result] = ez.run(cmd,0);
                 result = strsplit(result,'\n');
                 result = result{end-1};
                 result = ez.trim(result); result = strsplit(result,' ');
                 ez.print(sprintf('3dFWHMx (sqrt root): %s',strjoin(result)));
                 cmd = sprintf('3dClustSim -mask ../mask.nii  -acf %s %s %s -iter 10000 -nodec -prefix 3dClustSim',result{1},result{2},result{3});
-                ez.execute(cmd);
+                ez.run(cmd);
             else
                 % single subject approach: SPM > Stats > Model Estimation > Write residuals > Yes
                 resniis = ez.ls('../','regex','Res_\d{4}.nii');
@@ -69,7 +69,7 @@ function varargout=main(seclvlPath,mode)
                 for j = 1:numel(resniis)
                     resnii = resniis{j};
                     cmd = sprintf('3dFWHMx -mask ../mask.nii -input "%s" -acf NULL', resnii);
-                    [status,result] = ez.execute(cmd,0);
+                    [status,result] = ez.run(cmd,0);
                     result = strsplit(result,'\n');
                     result = result{end-1};
                     result = ez.trim(result); result = strsplit(result,' ');
@@ -81,7 +81,7 @@ function varargout=main(seclvlPath,mode)
                 T = array2table(T, 'VariableNames', {'a', 'b', 'c', 'FWHMx'});
                 ez.savex(T,'FWHMx.xlsx');
                 cmd = sprintf('3dClustSim -mask ../mask.nii  -acf %f %f %f -iter 10000 -nodec -prefix 3dClustSim',nanmedian(as), nanmedian(bs), nanmedian(cs));
-                ez.execute(cmd);
+                ez.run(cmd);
             end 
         end % end 3dClustSim
         
