@@ -108,7 +108,7 @@ for n = 1:ez.len(subjects)
         files = ez.ls(outputDir,'regex','^m.*anat\.nii$');
         ez.mv(files, ez.joinpath(hallway, regexprep(files,'^.*[/\\]','')));
         % process graph
-        psFile = ez.ls(outputDir,'regex','\.ps$'){1};
+        psFiles = ez.ls(outputDir,'regex','\.ps$'); psFile = psFiles{1};
         ez.ps2pdf(psFile,ez.joinpath(outputDir,[subject '_coreg.pdf']));  
         ez.rm(psFile);
         % move warped files

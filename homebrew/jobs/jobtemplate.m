@@ -70,7 +70,7 @@ for n = 1:ez.len(subjects)
         % move motion parameter files
         cellfun(@(e) ez.mv(ez.joinpath(inputDir,['rp_' e '.txt']), ez.joinpath(outputDir,['m' e '.txt'])),runFileNames,'UniformOutput',false);
         % process graph
-        psFile = ez.ls(outputDir,'regex','\.ps$'){1};
+        psFiles = ez.ls(outputDir,'regex','\.ps$'); psFile = psFiles{1};
         ez.ps2pdf(psFile,ez.joinpath(outputDir,[subject '_.pdf']));  
         ez.rm(psFile);
     end
